@@ -1,0 +1,8 @@
+{
+  "name": "Remix Chromora",
+  "description": "Luxury AI fashion atelier merging haute couture with generative styling, virtual try-ons, and real catalogue shopping.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
