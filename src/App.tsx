@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Sparkles, HelpCircle, Landmark, Globe, Coins, ShieldCheck, User, Mail, ChevronRight, MessageSquare, Award, ArrowUp } from "lucide-react";
+import { Sparkles, HelpCircle, Landmark, Globe, Coins, ShieldCheck, User, Mail, ChevronRight, MessageSquare, Award, ArrowUp, Shield, Scale } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ServicesSection from "./components/ServicesSection";
@@ -9,6 +9,9 @@ import CommunityFeed from "./components/CommunityFeed";
 import BrandAmbassadors from "./components/BrandAmbassadors";
 import PricingSection from "./components/PricingSection";
 import FloatingToolsCards from "./components/FloatingToolsCards";
+import FloatingSocialBar from "./components/FloatingSocialBar";
+import LegalTermsModal from "./components/LegalTermsModal";
+import FashionLoadingScreen from "./components/FashionLoadingScreen";
 import { UserProfile, StyledLook, CommunityLook } from "./types";
 
 export default function App() {
@@ -18,7 +21,9 @@ export default function App() {
   const [activeTab, setActiveTab] = useState("landing");
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<"login" | "signup">("login");
+  const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   // Scroll to top button visibility controller
   useEffect(() => {
@@ -50,11 +55,18 @@ export default function App() {
 
   // Load state on mount
   useEffect(() => {
+    const cachedLang = localStorage.getItem("chromora_user_lang");
+    if (cachedLang === "en" || cachedLang === "fr" || cachedLang === "ar") {
+      setLanguage(cachedLang);
+    }
+
     const cachedUser = localStorage.getItem("chromora_user_profile");
     if (cachedUser) {
       const parsed = JSON.parse(cachedUser);
       setUser(parsed);
-      setLanguage(parsed.language || "en");
+      if (!cachedLang && parsed.language) {
+        setLanguage(parsed.language);
+      }
       setCurrency(parsed.currency || "TND");
     }
 
@@ -68,6 +80,11 @@ export default function App() {
       setPublishedLooks(JSON.parse(cachedCommunity));
     }
   }, []);
+
+  const handleLanguageChange = (newLang: "en" | "fr" | "ar") => {
+    setLanguage(newLang);
+    localStorage.setItem("chromora_user_lang", newLang);
+  };
 
   // Track cursor movement precisely without triggering React re-renders
   useEffect(() => {
@@ -262,6 +279,14 @@ export default function App() {
       className="relative min-h-screen bg-[#0b0114] overflow-x-hidden text-ivory font-ui selection:bg-champagne selection:text-void"
       id="chromora-root-layout"
     >
+      {/* Fashion Couture Initial Loading Screen (3 seconds) */}
+      {isLoading && (
+        <FashionLoadingScreen
+          durationMs={3000}
+          onComplete={() => setIsLoading(false)}
+        />
+      )}
+
       {/* Immersive Film Grain Overlay */}
       <div className="grain-overlay" />
 
@@ -291,10 +316,12 @@ export default function App() {
             setAuthModalOpen(true);
           }
         }}
-        language={language}
         onNavigate={handleNavigate}
         activeTab={activeTab}
       />
+
+      {/* Floating Right-Side Social Contacts (Instagram & Facebook) */}
+      <FloatingSocialBar />
 
       {/* VIEW RENDER CONTROLLER */}
       {activeTab === "workspace" ? (
@@ -777,12 +804,61 @@ export default function App() {
           </div>
 
 
-          <div className="pt-12 border-t border-white/5 text-xs text-white/40 space-y-2">
+          {/* Footer Social & Legal Navigation Links */}
+          <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-white/60">
+            {/* Instagram */}
+            <a
+              href="https://www.instagram.com/chromoraai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-pink-300 transition-colors duration-200"
+              id="footer-social-instagram"
+            >
+              <svg className="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            {/* Facebook */}
+            <a
+              href="https://www.facebook.com/ChromoraAI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-blue-300 transition-colors duration-200"
+              id="footer-social-facebook"
+            >
+              <svg className="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              <span>Facebook</span>
+            </a>
+
+            <span className="text-white/20">•</span>
+
+            {/* Legal Terms & Conditions Button */}
+            <button
+              onClick={() => setLegalModalOpen(true)}
+              className="inline-flex items-center gap-1.5 text-purple-300 hover:text-white font-medium underline underline-offset-4 decoration-purple-400/40 hover:decoration-purple-300 transition-all cursor-pointer"
+              id="btn-footer-legal-terms"
+            >
+              <Shield className="w-3.5 h-3.5 text-purple-400" />
+              <span>Terms of Use</span>
+            </button>
+          </div>
+
+          <div className="pt-8 border-t border-white/5 text-xs text-white/40 space-y-2">
             <p>{t.rights}</p>
             <p className="font-light">{t.baseDesc}</p>
           </div>
         </div>
       </footer>
+
+      {/* Terms and Legal Modal */}
+      <LegalTermsModal
+        isOpen={legalModalOpen}
+        onClose={() => setLegalModalOpen(false)}
+      />
 
       {/* Interactive Global Authentication Modal */}
       <AuthModal
