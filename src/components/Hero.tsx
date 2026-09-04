@@ -1,4 +1,5 @@
 import React from "react";
+import { TrendingDown, ShieldCheck } from "lucide-react";
 
 interface HeroProps {
   onEnterAtelier: () => void;
@@ -17,7 +18,11 @@ export default function Hero({ onEnterAtelier, language }: HeroProps) {
       titleLine4: "Aura",
       desc: "Try on designer outfits virtually, find flattering colors for your skin tone, and discover complete looks from authentic fashion brands with ease.",
       btnText: "Join the Waiting List",
-      activeModels: "Active Models",
+      advantagesTitle: "Two Advantages",
+      stat1Value: "90%",
+      stat1Label: "Avoid Clothes Returns",
+      stat2Value: "100%",
+      stat2Label: "Fit & Color Confidence",
       generationActive: "Live Preview",
       taggingSystem: "Style Guide",
       silhouettesDetected: "Curated Designer Looks",
@@ -30,7 +35,11 @@ export default function Hero({ onEnterAtelier, language }: HeroProps) {
       titleLine4: "Instantanée",
       desc: "Essayez des tenues de créateurs en photo, trouvez vos couleurs idéales et composez des looks complets auprès de vraies marques de mode.",
       btnText: "Rejoindre la liste d'attente",
-      activeModels: "Modèles Actifs",
+      advantagesTitle: "Deux Avantages",
+      stat1Value: "90%",
+      stat1Label: "De Retours Évités",
+      stat2Value: "100%",
+      stat2Label: "Confiance Coupe & Couleurs",
       generationActive: "Aperçu en Direct",
       taggingSystem: "Guide de Style",
       silhouettesDetected: "Silhouettes Élégantes & Tendance",
@@ -43,7 +52,11 @@ export default function Hero({ onEnterAtelier, language }: HeroProps) {
       titleLine4: "الخالدة",
       desc: "جربي قياس أحدث الأزياء افتراضياً، اختاري الألوان التي تبرز جمالكِ، ونسقي إطلالات متكاملة من ماركات عالمية بكل سهولة وبساطة.",
       btnText: "الانضمام لقائمة الانتظار",
-      activeModels: "عارضات نشطة",
+      advantagesTitle: "ميزتان أساسيتان",
+      stat1Value: "90%",
+      stat1Label: "تجنب إرجاع الملابس",
+      stat2Value: "100%",
+      stat2Label: "تناسق المقاس والألوان",
       generationActive: "معاينة مباشرة",
       taggingSystem: "دليل الأناقة",
       silhouettesDetected: "إطلالات أنيقة ومختارة",
@@ -79,8 +92,8 @@ export default function Hero({ onEnterAtelier, language }: HeroProps) {
             {t.desc}
           </p>
 
-          {/* CTA Buttons & Avatar Row */}
-          <div className="flex flex-col sm:flex-row items-center gap-8 w-full sm:w-auto">
+          {/* CTA Button & Statistics Section */}
+          <div className="flex flex-col items-start w-full max-w-lg">
             {/* Action Button */}
             <a 
               href="https://docs.google.com/forms/d/e/1FAIpQLScFCX3hI29RPr99LfanITuLiedzKdisBJ4FiXFRtKA-Hk5Acg/viewform?usp=header"
@@ -92,25 +105,44 @@ export default function Hero({ onEnterAtelier, language }: HeroProps) {
               {t.btnText}
             </a>
             
-            {/* Social Avatar Pile */}
-            <div className="flex items-center gap-4">
-              <div className="flex -space-x-3 rtl:space-x-reverse">
-                <div className="w-10 h-10 rounded-full border-2 border-[#0b0114] overflow-hidden bg-zinc-800">
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Model" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+            {/* Key Service Advantages Card - Centered in the middle between button and ATELIER title */}
+            <div 
+              className="w-full sm:w-auto flex items-center p-3 sm:py-3 sm:px-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md shadow-lg mt-6 mb-2"
+              id="hero-service-advantages"
+            >
+              <div className="flex items-center gap-4 sm:gap-6">
+                {/* Advantage 1: 90% Avoid Clothes Returns */}
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                    <TrendingDown className="w-4 h-4" />
+                  </div>
+                  <div className="text-start">
+                    <div className="text-sm sm:text-base font-bold text-white tracking-tight leading-none">
+                      {t.stat1Value}
+                    </div>
+                    <div className="text-[10px] sm:text-[11px] text-white/70 font-medium tracking-wide leading-tight mt-0.5 whitespace-nowrap">
+                      {t.stat1Label}
+                    </div>
+                  </div>
                 </div>
-                <div className="w-10 h-10 rounded-full border-2 border-[#0b0114] overflow-hidden bg-zinc-800">
-                  <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=100&q=80" alt="Model" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+
+                {/* Vertical Divider */}
+                <div className="w-px h-7 bg-white/15 shrink-0" />
+
+                {/* Advantage 2: 100% Fit & Color Confidence */}
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-300 shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <div className="text-start">
+                    <div className="text-sm sm:text-base font-bold text-white tracking-tight leading-none">
+                      {t.stat2Value}
+                    </div>
+                    <div className="text-[10px] sm:text-[11px] text-white/70 font-medium tracking-wide leading-tight mt-0.5 whitespace-nowrap">
+                      {t.stat2Label}
+                    </div>
+                  </div>
                 </div>
-                <div className="w-10 h-10 flex items-center justify-center rounded-full border-2 border-[#0b0114] bg-violet-800 text-[10px] font-bold text-white">
-                  4.2k+
-                </div>
-              </div>
-              <div className="text-[10px] uppercase tracking-widest text-white/40 leading-tight text-start">
-                {t.activeModels.split(" ").map((word, i) => (
-                  <React.Fragment key={i}>
-                    {word} <br />
-                  </React.Fragment>
-                ))}
               </div>
             </div>
           </div>
