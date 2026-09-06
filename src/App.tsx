@@ -671,7 +671,7 @@ export default function App() {
                   </p>
                   <div className="pt-2 flex items-center gap-1.5 text-[11px] text-amber-300 font-mono">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                    <span>Target: 10 - 50 Referred Clients</span>
+                    <span>Target: From 10+ to 50 Referred Clients</span>
                   </div>
                 </div>
 
@@ -691,7 +691,7 @@ export default function App() {
                   </p>
                   <div className="pt-2 flex items-center gap-1.5 text-[11px] text-amber-400 font-mono">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-300" />
-                    <span>Target: 50 - 100+ Referred Clients</span>
+                    <span>Target: 50+ Referred Clients</span>
                   </div>
                 </div>
               </div>

@@ -125,8 +125,8 @@ export default function BrandAmbassadors({
 
   // Compute tier and earnings from clientCount with new commission architecture:
   // Silver: 22% B2C | 33% B2B (1 to 10 clients)
-  // Gold: 27% B2C | 37% B2B (10 to 50 clients)
-  // Platinum: 50% B2C | 60% B2B (50 to 100+ clients)
+  // Gold: 27% B2C | 37% B2B (From 10+ to 50 clients)
+  // Platinum: 50% B2C | 60% B2B (50+ clients)
   let currentTier: "silver" | "gold" | "platinum" = "silver";
   let commissionRate = 0.22; // 22% B2C
   let b2bCommissionRate = 0.33; // 33% B2B
@@ -168,7 +168,7 @@ export default function BrandAmbassadors({
       commission: "27% B2C | 37% B2B Recurring Commission",
       b2cRate: "27% B2C",
       b2bRate: "37% B2B",
-      target: "10 - 50 Clients / Month",
+      target: "From 10+ to 50 Clients / Month",
       color: "border-amber-500/50 bg-amber-950/30 text-amber-300",
       perks: [
         "All Silver benefits included",
@@ -186,7 +186,7 @@ export default function BrandAmbassadors({
       commission: "50% B2C | 60% B2B Recurring Commission + Royalties",
       b2cRate: "50% B2C",
       b2bRate: "60% B2B",
-      target: "50 - 100+ Clients / Month",
+      target: "50+ Clients / Month",
       color: "border-amber-400 bg-[#160b24] text-amber-200 shadow-2xl",
       perks: [
         "All Gold benefits included",
@@ -391,8 +391,8 @@ export default function BrandAmbassadors({
               />
               <div className="flex justify-between text-[10px] font-mono text-white/40">
                 <span>1 Client (Silver: 22% / 33%)</span>
-                <span>10 Clients (Gold: 27% / 37%)</span>
-                <span>50 - 100+ Clients (Platinum: 50% / 60%)</span>
+                <span>From 10+ to 50 Clients (Gold: 27% / 37%)</span>
+                <span>50+ Clients (Platinum: 50% / 60%)</span>
               </div>
             </div>
 
