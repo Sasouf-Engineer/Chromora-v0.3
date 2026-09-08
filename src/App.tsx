@@ -319,6 +319,7 @@ export default function App() {
         <FashionLoadingScreen
           durationMs={3000}
           onComplete={() => setIsLoading(false)}
+          theme={theme}
         />
       )}
 

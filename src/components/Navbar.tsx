@@ -141,9 +141,11 @@ export default function Navbar({
           id="navbar-logo"
         >
           <img 
-            src="/Logo.png" 
+            src={theme === "light" ? "/1.png" : "/Logo.png"} 
             alt="Chromora Logo" 
-            className="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]"
+            className={`w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105 ${
+              theme === "light" ? "drop-shadow-sm" : "drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]"
+            }`}
           />
           <span className="font-sans text-sm sm:text-base xl:text-lg font-black tracking-[0.18em] sm:tracking-[0.22em] text-white leading-none group-hover:text-violet-200 transition-colors duration-300 flex items-center">
             CHROMORA

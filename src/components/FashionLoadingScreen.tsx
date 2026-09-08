@@ -3,11 +3,13 @@ import React, { useState, useEffect } from "react";
 interface FashionLoadingScreenProps {
   onComplete?: () => void;
   durationMs?: number;
+  theme?: "dark" | "light";
 }
 
 export default function FashionLoadingScreen({
   onComplete,
   durationMs = 3000,
+  theme = "dark",
 }: FashionLoadingScreenProps) {
   const [progress, setProgress] = useState(0);
   const [isFadingOut, setIsFadingOut] = useState(false);
@@ -80,9 +82,11 @@ export default function FashionLoadingScreen({
 
           {/* Maison Logo */}
           <img
-            src="/Logo.png"
-            alt=""
-            className="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-[0_0_20px_rgba(168,85,247,0.7)] animate-pulse"
+            src={theme === "light" ? "/1.png" : "/Logo.png"}
+            alt="Chromora Logo"
+            className={`w-14 h-14 sm:w-16 sm:h-16 object-contain animate-pulse ${
+              theme === "light" ? "drop-shadow-[0_0_15px_rgba(168,85,247,0.3)]" : "drop-shadow-[0_0_20px_rgba(168,85,247,0.7)]"
+            }`}
           />
         </div>
 
