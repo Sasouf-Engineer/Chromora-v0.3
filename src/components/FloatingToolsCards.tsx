@@ -11,6 +11,7 @@ import {
 
 interface FloatingToolsCardsProps {
   language: "en" | "fr" | "ar";
+  theme?: "dark" | "light";
   onSelectTool?: (toolId: string) => void;
 }
 
@@ -32,6 +33,7 @@ interface FloatingTool {
 
 export default function FloatingToolsCards({
   language,
+  theme = "dark",
   onSelectTool,
 }: FloatingToolsCardsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -42,6 +44,7 @@ export default function FloatingToolsCards({
   const [mousePos, setMousePos] = useState({ x: 0, y: 0, smoothX: 0, smoothY: 0 });
 
   const isRtl = language === "ar";
+  const isLight = theme === "light";
   const lastScrollYRef = useRef(0);
   const velocityRef = useRef(0);
   const currentProgressRef = useRef(0.5);
@@ -314,19 +317,19 @@ export default function FloatingToolsCards({
         />
 
         {/* Minimalist Hairline Crosshairs & Coordinates */}
-        <div className="absolute top-3 left-6 flex items-center gap-2 text-[10px] font-mono text-[#cba876]/45 tracking-widest uppercase">
+        <div className={`absolute top-3 left-6 flex items-center gap-2 text-[10px] font-mono ${isLight ? "text-black font-bold" : "text-[#cba876]/45"} tracking-widest uppercase`}>
           <span className="inline-block transition-transform duration-300" style={{ transform: `rotate(${smoothProgress * 180}deg)` }}>+</span>
           <span>ATELIER // 01—07</span>
         </div>
-        <div className="absolute top-3 right-6 flex items-center gap-2 text-[10px] font-mono text-white/25 tracking-widest uppercase">
+        <div className={`absolute top-3 right-6 flex items-center gap-2 text-[10px] font-mono ${isLight ? "text-black/75 font-semibold" : "text-white/25"} tracking-widest uppercase`}>
           <span>SPATIAL SUITE</span>
           <span>+</span>
         </div>
 
-        <div className="absolute bottom-3 left-6 text-[9px] font-mono text-white/20 tracking-widest uppercase hidden sm:block">
+        <div className={`absolute bottom-3 left-6 text-[9px] font-mono ${isLight ? "text-black/70 font-medium" : "text-white/20"} tracking-widest uppercase hidden sm:block`}>
           POS // 48°51&apos;24&quot;N 2°21&apos;07&quot;E
         </div>
-        <div className="absolute bottom-3 right-6 text-[9px] font-mono text-white/20 tracking-widest uppercase hidden sm:block">
+        <div className={`absolute bottom-3 right-6 text-[9px] font-mono ${isLight ? "text-black/70 font-medium" : "text-white/20"} tracking-widest uppercase hidden sm:block`}>
           COUTURE INTELLIGENCE
         </div>
 
@@ -420,6 +423,7 @@ export default function FloatingToolsCards({
                 tool={tool}
                 isRtl={isRtl}
                 dynamicPitch={dynamicPitch}
+                isLight={isLight}
               />
             </div>
           );
@@ -433,12 +437,14 @@ interface EnhancedFloating3DItemProps {
   tool: FloatingTool;
   isRtl: boolean;
   dynamicPitch: number;
+  isLight: boolean;
 }
 
 const EnhancedFloating3DItem: React.FC<EnhancedFloating3DItemProps> = ({
   tool,
   isRtl,
   dynamicPitch,
+  isLight,
 }) => {
   const [tilt, setTilt] = useState({ x: 0, y: 0, isHovered: false });
 
@@ -472,8 +478,9 @@ const EnhancedFloating3DItem: React.FC<EnhancedFloating3DItemProps> = ({
         style={{
           transform: "translate3d(0, 20px, -28px) scale(0.92)",
           filter: "blur(12px)",
-          background:
-            "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(203,168,118,0.14) 40%, transparent 70%)",
+          background: isLight
+            ? "radial-gradient(ellipse at center, rgba(124,58,237,0.18) 0%, rgba(133,77,14,0.12) 40%, transparent 70%)"
+            : "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(203,168,118,0.14) 40%, transparent 70%)",
         }}
       />
 
@@ -481,13 +488,25 @@ const EnhancedFloating3DItem: React.FC<EnhancedFloating3DItemProps> = ({
       <div
         className="relative flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full backdrop-blur-2xl transition-all duration-300"
         style={{
-          background: tilt.isHovered
+          background: isLight
+            ? tilt.isHovered
+              ? "linear-gradient(135deg, rgba(255,255,255,0.99) 0%, rgba(243,235,255,0.98) 100%)"
+              : "linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(248,245,255,0.92) 100%)"
+            : tilt.isHovered
             ? "linear-gradient(135deg, rgba(34,18,56,0.96) 0%, rgba(18,10,32,0.96) 100%)"
             : "linear-gradient(135deg, rgba(22,12,38,0.9) 0%, rgba(12,6,22,0.94) 100%)",
-          border: tilt.isHovered
+          border: isLight
+            ? tilt.isHovered
+              ? "1px solid #7c3aed"
+              : "1px solid rgba(124,58,237,0.22)"
+            : tilt.isHovered
             ? "1px solid rgba(203,168,118,0.85)"
             : "1px solid rgba(255,255,255,0.15)",
-          boxShadow: tilt.isHovered
+          boxShadow: isLight
+            ? tilt.isHovered
+              ? "0 20px 40px rgba(124,58,237,0.18), 0 0 20px rgba(168,85,247,0.15), inset 0 1px 1px rgba(255,255,255,1)"
+              : "0 10px 25px rgba(76,29,149,0.08), 0 2px 6px rgba(0,0,0,0.04), inset 0 1px 1px rgba(255,255,255,1)"
+            : tilt.isHovered
             ? "0 20px 48px rgba(0,0,0,0.7), 0 0 30px rgba(203,168,118,0.4), inset 0 1px 1px rgba(255,255,255,0.35)"
             : "0 12px 32px rgba(0,0,0,0.6), 0 2px 10px rgba(203,168,118,0.12), inset 0 1px 1px rgba(255,255,255,0.18)",
           transform: `rotateX(${tilt.x + dynamicPitch}deg) rotateY(${tilt.y}deg) rotateZ(${tool.baseTilt}deg) scale(${
@@ -499,7 +518,9 @@ const EnhancedFloating3DItem: React.FC<EnhancedFloating3DItemProps> = ({
       >
         {/* Raised 3D Micro Number Tag */}
         <span
-          className="font-mono text-[9px] sm:text-[10px] font-bold text-[#cba876] opacity-80 group-hover:opacity-100 transition-opacity"
+          className={`font-mono text-[9px] sm:text-[10px] font-bold ${
+            isLight ? "text-black opacity-100 font-extrabold" : "text-[#cba876] opacity-80 group-hover:opacity-100"
+          } transition-opacity`}
           style={{
             transform: "translateZ(14px)",
           }}
@@ -511,10 +532,15 @@ const EnhancedFloating3DItem: React.FC<EnhancedFloating3DItemProps> = ({
         <div
           className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border flex items-center justify-center transition-all duration-300 shrink-0"
           style={{
-            background:
-              "radial-gradient(circle at 35% 30%, rgba(203,168,118,0.45) 0%, rgba(30,16,48,0.95) 75%)",
-            borderColor: tilt.isHovered ? "#cba876" : "rgba(203,168,118,0.45)",
-            boxShadow: tilt.isHovered
+            background: isLight
+              ? "radial-gradient(circle at 35% 30%, rgba(245,158,11,0.2) 0%, rgba(243,232,255,0.95) 75%)"
+              : "radial-gradient(circle at 35% 30%, rgba(203,168,118,0.45) 0%, rgba(30,16,48,0.95) 75%)",
+            borderColor: isLight
+              ? tilt.isHovered ? "#7c3aed" : "rgba(124,58,237,0.25)"
+              : tilt.isHovered ? "#cba876" : "rgba(203,168,118,0.45)",
+            boxShadow: isLight
+              ? tilt.isHovered ? "0 0 14px rgba(124,58,237,0.3)" : "0 2px 6px rgba(76,29,149,0.08)"
+              : tilt.isHovered
               ? "0 0 18px rgba(203,168,118,0.55), inset 0 1px 2px rgba(255,255,255,0.4)"
               : "0 4px 10px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.2)",
             transform: "translateZ(20px)",
@@ -525,10 +551,12 @@ const EnhancedFloating3DItem: React.FC<EnhancedFloating3DItemProps> = ({
 
         {/* Raised 3D High-Contrast Typography */}
         <span
-          className="font-display font-semibold text-[11px] sm:text-xs text-white/90 group-hover:text-white tracking-widest whitespace-nowrap uppercase pr-1"
+          className={`font-display font-semibold text-[11px] sm:text-xs ${
+            isLight ? "text-black font-bold" : "text-white/90 group-hover:text-white"
+          } tracking-widest whitespace-nowrap uppercase pr-1`}
           style={{
             transform: "translateZ(16px)",
-            textShadow: "0 2px 8px rgba(0,0,0,0.6)",
+            textShadow: isLight ? "none" : "0 2px 8px rgba(0,0,0,0.6)",
           }}
         >
           {tool.name}
@@ -538,8 +566,9 @@ const EnhancedFloating3DItem: React.FC<EnhancedFloating3DItemProps> = ({
         <div
           className="absolute inset-x-3 top-0 h-[1px] rounded-full pointer-events-none"
           style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%)",
+            background: isLight
+              ? "linear-gradient(90deg, transparent 0%, rgba(124,58,237,0.2) 50%, transparent 100%)"
+              : "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%)",
             transform: "translateZ(18px)",
           }}
         />
@@ -548,8 +577,9 @@ const EnhancedFloating3DItem: React.FC<EnhancedFloating3DItemProps> = ({
         <div
           className="absolute inset-0 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 overflow-hidden"
           style={{
-            background:
-              "linear-gradient(120deg, rgba(255,255,255,0.18) 0%, rgba(203,168,118,0.1) 40%, transparent 80%)",
+            background: isLight
+              ? "linear-gradient(120deg, rgba(255,255,255,0.5) 0%, rgba(216,180,254,0.15) 40%, transparent 80%)"
+              : "linear-gradient(120deg, rgba(255,255,255,0.18) 0%, rgba(203,168,118,0.1) 40%, transparent 80%)",
           }}
         />
       </div>

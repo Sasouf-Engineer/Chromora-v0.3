@@ -17,6 +17,7 @@ interface AtelierWorkspaceProps {
   user?: UserProfile | null;
   currency: "TND" | "USD" | "EUR";
   language: "en" | "fr" | "ar";
+  theme?: "dark" | "light";
   onSaveLook?: (look: StyledLook) => void;
   onPublishLook?: (look: StyledLook) => void;
   savedLooks?: StyledLook[];
@@ -92,8 +93,10 @@ const CONCEPT_LOOKS: StyledLook[] = [
 export default function AtelierWorkspace({
   currency,
   language,
+  theme = "dark",
   onNavigate,
 }: AtelierWorkspaceProps) {
+  const isLight = theme === "light";
   const [selectedLook, setSelectedLook] = useState<StyledLook>(CONCEPT_LOOKS[0]);
   const [activeCapabilityIndex, setActiveCapabilityIndex] = useState<number>(0);
   const [activePipelinePhase, setActivePipelinePhase] = useState<number>(0);
@@ -265,25 +268,25 @@ export default function AtelierWorkspace({
                   onClick={() => setActiveCapabilityIndex(idx)}
                   className={`glass-card p-6 rounded-2xl border transition-all duration-200 space-y-4 cursor-pointer relative overflow-hidden ${
                     isSelected
-                      ? "border-[#cba876] bg-[#160d26] shadow-[0_4px_20px_rgba(203,168,118,0.12)]"
-                      : "border-white/10 bg-[#0d0718] hover:border-white/20 hover:bg-[#120a20]"
+                      ? (isLight ? "border-neutral-900 bg-white shadow-md" : "border-[#cba876] bg-[#160d26] shadow-[0_4px_20px_rgba(203,168,118,0.12)]")
+                      : (isLight ? "border-black/10 bg-white/70 hover:border-black/20 hover:bg-white" : "border-white/10 bg-[#0d0718] hover:border-white/20 hover:bg-[#120a20]")
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div
                       className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-colors ${
                         isSelected
-                          ? "bg-[#cba876]/15 border-[#cba876]/40 text-[#f3dfa8]"
-                          : "bg-white/5 border-white/10 text-white/60"
+                          ? (isLight ? "bg-black/5 border-black/20 text-black font-bold" : "bg-[#cba876]/15 border-[#cba876]/40 text-[#f3dfa8]")
+                          : (isLight ? "bg-black/5 border-black/10 text-neutral-600" : "bg-white/5 border-white/10 text-white/60")
                       }`}
                     >
                       {cap.icon}
                     </div>
-                    <span className="font-mono text-xs text-white/40 font-semibold">{cap.number}</span>
+                    <span className={`font-mono text-xs font-semibold ${isLight ? "text-neutral-500" : "text-white/40"}`}>{cap.number}</span>
                   </div>
 
                   <div>
-                    <span className="text-[11px] text-[#f3dfa8] font-medium block mb-1">
+                    <span className={`text-[11px] font-medium block mb-1 ${isLight ? "text-neutral-900 font-bold" : "text-[#f3dfa8]"}`}>
                       {cap.tag}
                     </span>
                     <h4 className="text-base font-bold text-white font-display leading-snug">
@@ -337,20 +340,20 @@ export default function AtelierWorkspace({
                   onClick={() => setActivePipelinePhase(idx)}
                   className={`p-5 rounded-2xl border transition-all duration-200 space-y-3 cursor-pointer relative overflow-hidden flex flex-col justify-between ${
                     isActive
-                      ? "bg-[#160d26] border-[#cba876] shadow-[0_4px_20px_rgba(203,168,118,0.12)]"
-                      : "bg-white/[0.02] border-white/10 hover:bg-white/[0.05] hover:border-white/20"
+                      ? (isLight ? "bg-white border-neutral-900 shadow-md" : "bg-[#160d26] border-[#cba876] shadow-[0_4px_20px_rgba(203,168,118,0.12)]")
+                      : (isLight ? "bg-black/[0.02] border-black/10 hover:bg-black/[0.04] hover:border-black/20" : "bg-white/[0.02] border-white/10 hover:bg-white/[0.05] hover:border-white/20")
                   }`}
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className={`font-mono text-xs font-semibold px-2 py-0.5 rounded-md border ${
                         isActive 
-                          ? "bg-[#cba876]/20 text-[#f3dfa8] border-[#cba876]/40" 
-                          : "bg-white/5 text-white/40 border-white/10"
+                          ? (isLight ? "bg-black/10 text-black border-black/20 font-bold" : "bg-[#cba876]/20 text-[#f3dfa8] border-[#cba876]/40")
+                          : (isLight ? "bg-black/5 text-neutral-600 border-black/10" : "bg-white/5 text-white/40 border-white/10")
                       }`}>
                         {phase.stepNumber}
                       </span>
-                      <span className="text-[10px] text-white/40">
+                      <span className={`text-[10px] ${isLight ? "text-neutral-500 font-medium" : "text-white/40"}`}>
                         {phase.badge}
                       </span>
                     </div>
@@ -364,7 +367,9 @@ export default function AtelierWorkspace({
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-white/10 text-xs text-[#f3dfa8]/90 font-sans font-light">
+                  <div className={`pt-3 border-t text-xs font-sans ${
+                    isLight ? "border-black/10 text-neutral-900 font-semibold" : "border-white/10 text-[#f3dfa8]/90 font-light"
+                  }`}>
                     {phase.keyHighlight}
                   </div>
                 </div>
@@ -373,14 +378,18 @@ export default function AtelierWorkspace({
           </div>
 
           {/* Active Step Details Banner */}
-          <div className="p-6 rounded-2xl bg-black/50 border border-white/10 space-y-3 relative z-10">
+          <div className={`p-6 rounded-2xl border space-y-3 relative z-10 ${
+            isLight ? "bg-white/80 border-black/10 shadow-sm" : "bg-black/50 border-white/10"
+          }`}>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white font-mono font-bold text-sm">
+                <div className={`w-9 h-9 rounded-xl border flex items-center justify-center font-mono font-bold text-sm ${
+                  isLight ? "bg-black text-white border-black" : "bg-white/10 border-white/20 text-white"
+                }`}>
                   {pipelinePhases[activePipelinePhase].phase}
                 </div>
                 <div>
-                  <span className="text-xs text-[#f3dfa8] font-medium block">
+                  <span className={`text-xs font-medium block ${isLight ? "text-neutral-900 font-bold" : "text-[#f3dfa8]"}`}>
                     {pipelinePhases[activePipelinePhase].badge}
                   </span>
                   <h4 className="text-base sm:text-lg font-bold text-white font-display">
@@ -481,7 +490,7 @@ export default function AtelierWorkspace({
               {/* Garment Pieces & Styling Details Column (7 cols) */}
               <div className="lg:col-span-7 space-y-6">
                 <div>
-                  <span className="text-xs text-[#f3dfa8] font-medium block mb-1">
+                  <span className={`text-xs font-medium block mb-1 ${isLight ? "text-neutral-900 font-bold" : "text-[#f3dfa8]"}`}>
                     {selectedLook.occasion}
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-wide">
@@ -518,7 +527,9 @@ export default function AtelierWorkspace({
                             {piece.brand} • {piece.category}
                           </span>
                         </div>
-                        <span className="text-xs sm:text-sm font-semibold text-[#f3dfa8] shrink-0 font-mono">
+                        <span className={`text-xs sm:text-sm font-semibold shrink-0 font-mono ${
+                          isLight ? "text-neutral-950 font-bold" : "text-[#f3dfa8]"
+                        }`}>
                           {piece.price}
                         </span>
                       </div>
@@ -533,7 +544,7 @@ export default function AtelierWorkspace({
         {/* ---------------- 4. PRIVATE PREVIEW ACCESS NOTICE ---------------- */}
         <div className="p-8 sm:p-10 rounded-3xl bg-[#140b22] border border-purple-500/30 text-center space-y-6 shadow-2xl relative overflow-hidden">
           <div className="w-12 h-12 rounded-2xl bg-purple-900/40 border border-purple-400/30 flex items-center justify-center text-purple-300 mx-auto">
-            <Lock className="w-6 h-6 text-champagne" />
+            <Lock className={`w-6 h-6 ${isLight ? "text-neutral-950" : "text-champagne"}`} />
           </div>
 
           <div className="space-y-2 max-w-xl mx-auto">
@@ -550,7 +561,9 @@ export default function AtelierWorkspace({
               href="https://docs.google.com/forms/d/e/1FAIpQLScFCX3hI29RPr99LfanITuLiedzKdisBJ4FiXFRtKA-Hk5Acg/viewform?usp=header"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 rounded-full bg-white text-black font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-champagne hover:text-black transition-all shadow-md inline-flex items-center gap-2"
+              className={`px-8 py-3.5 rounded-full bg-white text-black font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 ${
+                isLight ? "hover:bg-neutral-200" : "hover:bg-champagne hover:text-black"
+              }`}
             >
               <span>{t.btnWaitlist}</span>
               <ChevronRight className="w-4 h-4" />

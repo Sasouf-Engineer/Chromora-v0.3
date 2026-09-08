@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Sparkles, HelpCircle, Landmark, Globe, Coins, ShieldCheck, User, Mail, ChevronRight, MessageSquare, Award, ArrowUp, Shield, Scale } from "lucide-react";
+import { Sparkles, HelpCircle, Landmark, Globe, Coins, ShieldCheck, User, Mail, ChevronRight, MessageSquare, Award, ArrowUp, Shield, Scale, Moon, Sun } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ServicesSection from "./components/ServicesSection";
@@ -17,6 +17,7 @@ export default function App() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [currency, setCurrency] = useState<"TND" | "USD" | "EUR">("TND");
   const [language, setLanguage] = useState<"en" | "fr" | "ar">("en");
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [activeTab, setActiveTab] = useState("landing");
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<"login" | "signup">("login");
@@ -78,12 +79,43 @@ export default function App() {
     if (cachedCommunity) {
       setPublishedLooks(JSON.parse(cachedCommunity));
     }
+
+    // Always ensure dark mode is the default when opening the page
+    try {
+      localStorage.removeItem("chromora_theme");
+    } catch {
+      // Ignore storage errors
+    }
   }, []);
 
   const handleLanguageChange = (newLang: "en" | "fr" | "ar") => {
     setLanguage(newLang);
     localStorage.setItem("chromora_user_lang", newLang);
   };
+
+  const handleThemeChange = (newTheme: "dark" | "light") => {
+    setTheme(newTheme);
+    try {
+      sessionStorage.setItem("chromora_theme", newTheme);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  // Synchronize theme class on root html document
+  useEffect(() => {
+    if (theme === "light") {
+      document.documentElement.classList.add("theme-light");
+      document.documentElement.classList.remove("theme-dark");
+      document.body.classList.add("theme-light");
+      document.body.classList.remove("theme-dark");
+    } else {
+      document.documentElement.classList.add("theme-dark");
+      document.documentElement.classList.remove("theme-light");
+      document.body.classList.add("theme-dark");
+      document.body.classList.remove("theme-light");
+    }
+  }, [theme]);
 
   // Track cursor movement precisely without triggering React re-renders
   useEffect(() => {
@@ -275,7 +307,11 @@ export default function App() {
   return (
     <div
       dir={isRtl ? "rtl" : "ltr"}
-      className="relative min-h-screen bg-[#0b0114] overflow-x-hidden text-ivory font-ui selection:bg-champagne selection:text-void"
+      className={`relative min-h-screen overflow-x-hidden font-ui transition-colors duration-300 ${
+        theme === "light"
+          ? "theme-light bg-[#fbfaf8] text-[#160a2c] selection:bg-purple-200 selection:text-purple-950"
+          : "theme-dark bg-[#0b0114] text-ivory selection:bg-champagne selection:text-void"
+      }`}
       id="chromora-root-layout"
     >
       {/* Fashion Couture Initial Loading Screen (3 seconds) */}
@@ -297,8 +333,8 @@ export default function App() {
       <div className="aura-bg" />
 
       {/* FLOATING GRADIENT BLOBS - Blurry, breathing purple orbs */}
-      <div className="blob w-[500px] h-[500px] bg-[#4c1d95]/30 -top-20 -left-20" />
-      <div className="blob w-[400px] h-[400px] bg-[#7c3aed]/20 bottom-10 right-0" style={{ animationDelay: "-5s" }} />
+      <div className={`blob w-[500px] h-[500px] ${theme === "light" ? "bg-purple-200/40" : "bg-[#4c1d95]/30"} -top-20 -left-20`} />
+      <div className={`blob w-[400px] h-[400px] ${theme === "light" ? "bg-violet-200/35" : "bg-[#7c3aed]/20"} bottom-10 right-0`} style={{ animationDelay: "-5s" }} />
 
       {/* MOVING GRID LINES - Seamless sliding grid with a soft mask */}
       <div className="moving-lines" />
@@ -317,6 +353,10 @@ export default function App() {
         }}
         onNavigate={handleNavigate}
         activeTab={activeTab}
+        language={language}
+        onLanguageChange={handleLanguageChange}
+        theme={theme}
+        onThemeChange={handleThemeChange}
       />
 
       {/* VIEW RENDER CONTROLLER */}
@@ -325,6 +365,7 @@ export default function App() {
           user={user}
           currency={currency}
           language={language}
+          theme={theme}
           onNavigate={handleNavigate}
         />
       ) : activeTab === "community" ? (
@@ -338,6 +379,7 @@ export default function App() {
           user={user}
           language={language}
           currency={currency}
+          theme={theme}
           onNavigate={handleNavigate}
         />
       ) : (
@@ -352,6 +394,7 @@ export default function App() {
           {/* 3D Floating AI Tools (Directly under Hero before Services) */}
           <FloatingToolsCards
             language={language}
+            theme={theme}
             onSelectTool={(toolId) => {
               const servicesElement = document.getElementById("services");
               if (servicesElement) {
@@ -363,7 +406,7 @@ export default function App() {
           <div className="seam-divider" />
 
           {/* AI Tools & Intelligent Fashion Services (Section 2) */}
-          <ServicesSection language={language} onNavigate={handleNavigate} />
+          <ServicesSection language={language} theme={theme} onNavigate={handleNavigate} />
 
           <div className="seam-divider" />
 
@@ -537,6 +580,7 @@ export default function App() {
             user={user}
             currency={currency}
             language={language}
+            theme={theme}
             onNavigate={handleNavigate}
           />
 
@@ -556,7 +600,40 @@ export default function App() {
                 </p>
 
                 {/* Sleek Selection Controllers inside the Pricing Section */}
-                <div className="flex flex-wrap items-center justify-center gap-6 mb-12" id="pricing-switchers">
+                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-12" id="pricing-switchers">
+                  {/* Theme Mode Selector */}
+                  <div className="flex items-center gap-3 bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-xs select-none">
+                    <span className="text-white/40 tracking-widest font-bold uppercase text-[10px]">
+                      {language === "ar" ? "المظهر" : language === "fr" ? "Thème" : "Theme"}:
+                    </span>
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => handleThemeChange("dark")}
+                        className={`font-black tracking-wider transition-all duration-300 px-3 py-1 rounded-md text-[11px] cursor-pointer flex items-center gap-1.5 ${
+                          theme === "dark" 
+                            ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.15)]" 
+                            : "text-white/45 hover:text-white border border-transparent"
+                        }`}
+                        id="footer-theme-dark"
+                      >
+                        <Moon className="w-3 h-3" />
+                        <span>{language === "ar" ? "داكن" : language === "fr" ? "Sombre" : "Dark"}</span>
+                      </button>
+                      <button
+                        onClick={() => handleThemeChange("light")}
+                        className={`font-black tracking-wider transition-all duration-300 px-3 py-1 rounded-md text-[11px] cursor-pointer flex items-center gap-1.5 ${
+                          theme === "light" 
+                            ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.15)]" 
+                            : "text-white/45 hover:text-white border border-transparent"
+                        }`}
+                        id="footer-theme-light"
+                      >
+                        <Sun className={`w-3 h-3 ${theme === "light" ? "text-neutral-900" : "text-amber-400"}`} />
+                        <span>{language === "ar" ? "فاتح" : language === "fr" ? "Clair" : "Light"}</span>
+                      </button>
+                    </div>
+                  </div>
+
                   {/* Currency Selector */}
                   <div className="flex items-center gap-3 bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-xs select-none">
                     <span className="text-white/40 tracking-widest font-bold uppercase text-[10px]">{language === "ar" ? "العملة" : language === "fr" ? "Devise" : "Currency"}:</span>
@@ -584,7 +661,7 @@ export default function App() {
                       {(["en", "fr", "ar"] as const).map((lang) => (
                         <button
                           key={lang}
-                          onClick={() => setLanguage(lang)}
+                          onClick={() => handleLanguageChange(lang)}
                           className={`font-black tracking-wider transition-all duration-300 px-3 py-1 rounded-md text-[11px] cursor-pointer uppercase ${
                             language === lang 
                               ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.15)]" 
@@ -603,6 +680,7 @@ export default function App() {
               <PricingSection
                 currency={currency}
                 language={language}
+                theme={theme}
                 onNavigate={handleNavigate}
                 onEnterAtelier={() => handleNavigate("workspace")}
               />
@@ -700,7 +778,11 @@ export default function App() {
               <div className="text-center pt-2">
                 <button
                   onClick={() => handleNavigate("ambassadors")}
-                  className="px-8 py-4 bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs sm:text-sm tracking-widest uppercase rounded-full transition-all duration-300 shadow-[0_0_30px_rgba(251,191,36,0.3)] hover:scale-105 active:scale-95 cursor-pointer inline-flex items-center gap-3 font-display"
+                  className={`px-8 py-4 ${
+                    theme === "light"
+                      ? "bg-black hover:bg-neutral-800 text-white shadow-lg"
+                      : "bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-[0_0_30px_rgba(251,191,36,0.3)]"
+                  } font-bold text-xs sm:text-sm tracking-widest uppercase rounded-full transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer inline-flex items-center gap-3 font-display`}
                   id="btn-discover-ambassadors-system"
                 >
                   <span>

@@ -876,3 +876,579 @@ html {
 .group-hover-zoom:hover img {
   transform: scale(1.05);
 }
+
+/* ==========================================================================
+   MAISON CHROMORA — HAUTE COUTURE LIGHT MODE DESIGN SYSTEM
+   High-contrast pure black typography, dark obsidian accents,
+   ivory/creme paper surfaces, and crystalline purple ambient glows.
+   ========================================================================== */
+
+.theme-light {
+  --void: #fbfaf8;
+  --ivory: #000000;
+  --champagne: #000000;
+  --champagne-bright: #000000;
+  --holo-a: #7c3aed;
+  --holo-b: #9333ea;
+  --holo-c: #2563eb;
+  color-scheme: light;
+  background-color: #fbfaf8 !important;
+  color: #000000 !important;
+}
+
+body.theme-light {
+  background-color: #fbfaf8 !important;
+  color: #000000 !important;
+}
+
+/* 1. Atmospheric Canvas & Overlays in Light Mode */
+.theme-light .grain-overlay {
+  opacity: 0.02 !important;
+}
+
+.theme-light .aura-bg {
+  background: radial-gradient(circle at 30% 40%, rgba(216, 180, 254, 0.35) 0, transparent 48%),
+              radial-gradient(circle at 75% 65%, rgba(254, 215, 170, 0.28) 0, transparent 48%) !important;
+}
+
+.theme-light .moving-lines {
+  background-image: 
+    linear-gradient(rgba(109, 40, 217, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 40, 217, 0.045) 1px, transparent 1px) !important;
+}
+
+.theme-light .cursor-glow-ring {
+  border-color: rgba(139, 92, 246, 0.35) !important;
+}
+
+.theme-light .cursor-glow-dot {
+  background-color: #7c3aed !important;
+}
+
+/* 2. Glassmorphism & Surface Cards in Light Mode */
+.theme-light .glass-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(124, 58, 237, 0.14) !important;
+  box-shadow: 0 10px 30px rgba(76, 29, 149, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  color: #000000 !important;
+}
+
+.theme-light .glass-card:hover {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(124, 58, 237, 0.32) !important;
+  box-shadow: 0 16px 40px rgba(76, 29, 149, 0.1) !important;
+}
+
+/* 3. Pure Black Typography & Headings (White and Gold to Black) */
+.theme-light h1,
+.theme-light h2,
+.theme-light h3,
+.theme-light h4,
+.theme-light h5,
+.theme-light h6,
+.theme-light .section-title,
+.theme-light .display-headline {
+  color: #000000 !important;
+}
+
+/* White text remapped to Black */
+.theme-light .text-white {
+  color: #000000 !important;
+}
+
+.theme-light .text-white\/95,
+.theme-light .text-white\/90 {
+  color: #000000 !important;
+}
+
+.theme-light .text-white\/85,
+.theme-light .text-white\/80 {
+  color: #111111 !important;
+}
+
+.theme-light .text-white\/75,
+.theme-light .text-white\/70 {
+  color: #222222 !important;
+}
+
+.theme-light .text-white\/65,
+.theme-light .text-white\/60 {
+  color: #333333 !important;
+}
+
+.theme-light .text-white\/55,
+.theme-light .text-white\/50 {
+  color: #444444 !important;
+}
+
+.theme-light .text-white\/45,
+.theme-light .text-white\/40 {
+  color: #555555 !important;
+}
+
+.theme-light .text-white\/30 {
+  color: #666666 !important;
+}
+
+.theme-light .text-white\/25,
+.theme-light .text-white\/20 {
+  color: #777777 !important;
+}
+
+.theme-light .text-ivory {
+  color: #000000 !important;
+}
+
+/* Legible text for lavender/purple labels and descriptions */
+.theme-light .text-purple-100,
+.theme-light .text-purple-100\/80,
+.theme-light .text-purple-100\/90,
+.theme-light .text-purple-100\/70,
+.theme-light .text-purple-200,
+.theme-light .text-purple-200\/60,
+.theme-light .text-purple-200\/70,
+.theme-light .text-purple-200\/80,
+.theme-light .text-purple-200\/90,
+.theme-light .text-purple-300,
+.theme-light .text-purple-300\/60,
+.theme-light .text-purple-300\/50,
+.theme-light .text-purple-300\/45,
+.theme-light .text-purple-300\/40,
+.theme-light .text-purple-300\/70,
+.theme-light .text-purple-300\/80,
+.theme-light .text-violet-100,
+.theme-light .text-violet-200,
+.theme-light .text-violet-200\/60 {
+  color: #1a1a1a !important;
+}
+
+.theme-light .text-purple-400,
+.theme-light .text-violet-300,
+.theme-light .text-violet-400 {
+  color: #6d28d9 !important;
+}
+
+/* ALL GOLD / AMBER / CHAMPAGNE TEXT REMAPPED TO BLACK */
+.theme-light [class*="text-[#f3dfa8]"],
+.theme-light [class*="text-[#cba876]"],
+.theme-light [class*="text-[#e2c17c]"],
+.theme-light [class*="text-[#d4af37]"],
+.theme-light [class*="text-champagne"],
+.theme-light [class*="text-amber"],
+.theme-light [class*="text-yellow"],
+.theme-light .text-amber-100,
+.theme-light .text-amber-200,
+.theme-light .text-amber-300,
+.theme-light .text-amber-400,
+.theme-light .text-amber-500,
+.theme-light .text-amber-600,
+.theme-light .text-yellow-100,
+.theme-light .text-yellow-200,
+.theme-light .text-yellow-300,
+.theme-light .text-yellow-400,
+.theme-light .text-yellow-500,
+.theme-light .text-yellow-600,
+.theme-light .text-champagne,
+.theme-light .text-champagne-bright,
+.theme-light .gold-shimmer-text {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  animation: none !important;
+  font-weight: 700 !important;
+}
+
+.theme-light h1.text-amber-200,
+.theme-light h2.text-amber-200,
+.theme-light h3.text-amber-200,
+.theme-light h3.text-amber-300,
+.theme-light .text-amber-600 {
+  color: #000000 !important;
+}
+
+/* Stats band text fix: ensure numbers and labels are clear, solid dark black with zero gradient */
+.theme-light .stats-band,
+.theme-light #landing-stats-band {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+}
+
+.theme-light .stat-value {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #000000 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.theme-light .stat-label {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+  letter-spacing: 0.14em !important;
+}
+
+.theme-light .stat-hairline {
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.25), transparent) !important;
+}
+
+.theme-light [class*="border-[#cba876]"],
+.theme-light [class*="border-amber"] {
+  border-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.theme-light [class*="bg-[#cba876]"],
+.theme-light [class*="bg-amber-400"],
+.theme-light [class*="bg-amber-500"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.theme-light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+.theme-light .eyebrow,
+.theme-light .eyebrow-center {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.theme-light .fitting-numeral {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.theme-light .fitting-numeral::after {
+  background: linear-gradient(90deg, transparent, #000000, transparent) !important;
+}
+
+.theme-light .section-watermark {
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.08) !important;
+}
+
+.theme-light .seam-divider {
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.2) 20%, #7c3aed 50%, rgba(0, 0, 0, 0.2) 80%, transparent 100%) !important;
+  opacity: 0.35 !important;
+}
+
+/* 4. Complete Neutralization of Dark & Pitch-Black Containers */
+.theme-light .bg-white\/\[0\.04\],
+.theme-light .bg-white\/\[0\.03\],
+.theme-light .bg-white\/\[0\.02\],
+.theme-light .bg-white\/5,
+.theme-light .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.theme-light .bg-black,
+.theme-light .bg-black\/10,
+.theme-light .bg-black\/20,
+.theme-light .bg-black\/30,
+.theme-light .bg-black\/40,
+.theme-light .bg-black\/50,
+.theme-light .bg-black\/60,
+.theme-light .bg-black\/70,
+.theme-light .bg-black\/80,
+.theme-light .bg-black\/85,
+.theme-light .bg-black\/90,
+.theme-light .bg-black\/95 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  color: #160a2c !important;
+  border-color: rgba(124, 58, 237, 0.15) !important;
+}
+
+.theme-light .bg-\[\#060509\],
+.theme-light .bg-\[\#070110\],
+.theme-light .bg-\[\#07040d\],
+.theme-light .bg-\[\#0a0512\],
+.theme-light .bg-\[\#0b0114\],
+.theme-light .bg-\[\#0d0718\],
+.theme-light .bg-\[\#0d0a18\],
+.theme-light .bg-\[\#0d0a18\]\/90,
+.theme-light .bg-\[\#0e071a\],
+.theme-light .bg-\[\#110521\],
+.theme-light .bg-\[\#120721\],
+.theme-light .bg-\[\#120721\]\/60,
+.theme-light .bg-\[\#120721\]\/40,
+.theme-light .bg-\[\#120824\],
+.theme-light .bg-\[\#120a20\],
+.theme-light .bg-\[\#120a21\],
+.theme-light .bg-\[\#130924\],
+.theme-light .bg-\[\#140b22\],
+.theme-light .bg-\[\#160a2c\],
+.theme-light .bg-\[\#160b24\],
+.theme-light .bg-\[\#180a2c\],
+.theme-light .bg-\[\#190d2e\],
+.theme-light .bg-\[\#1a1633\],
+.theme-light .bg-\[\#1e1138\],
+.theme-light .bg-\[\#23103e\],
+.theme-light .bg-neutral-900,
+.theme-light .bg-neutral-950 {
+  background-color: #ffffff !important;
+  color: #160a2c !important;
+  border-color: rgba(124, 58, 237, 0.16) !important;
+}
+
+/* Active tab/phase in Atelier workspace */
+.theme-light .bg-\[\#160d26\] {
+  background-color: rgba(243, 232, 255, 0.85) !important;
+  border-color: #7c3aed !important;
+  color: #160a2c !important;
+}
+
+/* Dark gradient neutralization */
+.theme-light .from-purple-950\/70,
+.theme-light .from-purple-950\/40,
+.theme-light .from-\[\#190d2e\] {
+  --tw-gradient-from: rgba(255, 255, 255, 0.95) !important;
+  --tw-gradient-to: rgba(248, 245, 255, 0.95) !important;
+}
+
+.theme-light .to-amber-950\/20,
+.theme-light .to-\[\#0a0512\],
+.theme-light .via-\[\#23103e\]\/75 {
+  --tw-gradient-to: rgba(255, 255, 255, 0.95) !important;
+  --tw-gradient-stops: rgba(255, 255, 255, 0.95), rgba(248, 245, 255, 0.95) !important;
+}
+
+/* Purple Container Backgrounds in Light Mode */
+.theme-light .bg-purple-950\/10,
+.theme-light .bg-purple-950\/15,
+.theme-light .bg-purple-950\/20,
+.theme-light .bg-purple-950\/30,
+.theme-light .bg-purple-950\/40,
+.theme-light .bg-purple-950\/60,
+.theme-light .bg-violet-950\/30,
+.theme-light .bg-violet-950\/40 {
+  background-color: rgba(248, 245, 255, 0.92) !important;
+  border-color: rgba(124, 58, 237, 0.16) !important;
+}
+
+/* Gold/Amber Badges and Container Elements */
+.theme-light .bg-amber-950,
+.theme-light .bg-amber-950\/10,
+.theme-light .bg-amber-950\/20,
+.theme-light .bg-amber-950\/30,
+.theme-light .bg-amber-950\/40,
+.theme-light .bg-amber-950\/50,
+.theme-light .bg-amber-950\/60,
+.theme-light .bg-amber-950\/80,
+.theme-light .bg-amber-900\/40,
+.theme-light .bg-amber-900\/50,
+.theme-light .bg-amber-900\/60,
+.theme-light .bg-amber-400\/10,
+.theme-light .bg-amber-400\/15,
+.theme-light .bg-amber-400\/20,
+.theme-light .bg-\[\#cba876\]\/15,
+.theme-light .bg-\[\#cba876\]\/20,
+.theme-light .bg-champagne\/10,
+.theme-light .bg-champagne\/20 {
+  background-color: #fef3c7 !important;
+  color: #000000 !important;
+  border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+.theme-light .bg-amber-950 *,
+.theme-light .bg-amber-950\/40 *,
+.theme-light .bg-amber-950\/60 *,
+.theme-light .bg-amber-950\/80 *,
+.theme-light .bg-amber-900\/60 * {
+  color: #000000 !important;
+}
+
+.theme-light .border-amber-400,
+.theme-light .border-amber-400\/30,
+.theme-light .border-amber-400\/40,
+.theme-light .border-amber-400\/50,
+.theme-light .border-amber-400\/60,
+.theme-light .border-amber-400\/80,
+.theme-light .border-amber-500\/30,
+.theme-light .border-amber-500\/40,
+.theme-light .border-\[\#cba876\],
+.theme-light .border-\[\#cba876\]\/40,
+.theme-light .border-\[\#cba876\]\/60,
+.theme-light .border-champagne\/30,
+.theme-light .border-champagne\/40 {
+  border-color: rgba(180, 83, 9, 0.4) !important;
+}
+
+.theme-light .border-white\/5,
+.theme-light .border-white\/10 {
+  border-color: rgba(124, 58, 237, 0.12) !important;
+}
+
+.theme-light .border-white\/15,
+.theme-light .border-white\/20,
+.theme-light .border-white\/30 {
+  border-color: rgba(124, 58, 237, 0.18) !important;
+}
+
+.theme-light .border-purple-900\/20,
+.theme-light .border-purple-900\/40,
+.theme-light .border-purple-800\/40,
+.theme-light .border-purple-500\/30,
+.theme-light .border-purple-500\/40 {
+  border-color: rgba(124, 58, 237, 0.18) !important;
+}
+
+/* 5. Navigation & Header Overrides in Light Mode */
+.theme-light nav {
+  background: rgba(255, 255, 255, 0.95) !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.12) !important;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05) !important;
+}
+
+.theme-light #navbar-logo span {
+  color: #000000 !important;
+}
+
+.theme-light nav button.text-white\/55 {
+  color: #333333 !important;
+}
+
+.theme-light nav button.text-white\/55:hover {
+  color: #000000 !important;
+}
+
+.theme-light nav button.text-white {
+  color: #000000 !important;
+}
+
+.theme-light #btn-mobile-menu {
+  color: #000000 !important;
+}
+
+.theme-light #mobile-menu-panel {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.15) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 6. Buttons & Interactive Elements in Light Mode */
+.theme-light .btn-luxury,
+.theme-light #hero-btn-join-waiting-list,
+.theme-light #btn-join-waiting-list,
+.theme-light #btn-workspace-header,
+.theme-light #btn-discover-ambassadors-system {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22) !important;
+}
+
+.theme-light .btn-luxury:hover,
+.theme-light #hero-btn-join-waiting-list:hover,
+.theme-light #btn-join-waiting-list:hover,
+.theme-light #btn-workspace-header:hover,
+.theme-light #btn-discover-ambassadors-system:hover {
+  background-color: #6d28d9 !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 35px rgba(109, 40, 217, 0.3) !important;
+}
+
+.theme-light .btn-luxury *,
+.theme-light #hero-btn-join-waiting-list *,
+.theme-light #btn-join-waiting-list *,
+.theme-light #btn-workspace-header * {
+  color: #ffffff !important;
+}
+
+.theme-light #btn-brand-portal-header {
+  background-color: rgba(243, 232, 255, 0.9) !important;
+  border-color: rgba(168, 85, 247, 0.4) !important;
+  color: #581c87 !important;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.15) !important;
+}
+
+.theme-light #btn-brand-portal-header:hover {
+  background-color: #6d28d9 !important;
+  color: #ffffff !important;
+  border-color: #6d28d9 !important;
+}
+
+.theme-light #btn-preferences-toggle {
+  background-color: rgba(243, 232, 255, 0.85) !important;
+  border-color: rgba(168, 85, 247, 0.35) !important;
+  color: #6d28d9 !important;
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.12) !important;
+}
+
+.theme-light #btn-preferences-toggle:hover {
+  background-color: #6d28d9 !important;
+  color: #ffffff !important;
+  border-color: #6d28d9 !important;
+}
+
+.theme-light #preferences-dropdown {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(124, 58, 237, 0.25) !important;
+  box-shadow: 0 20px 50px rgba(76, 29, 149, 0.15), 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+  color: #000000 !important;
+}
+
+.theme-light #preferences-dropdown .text-white {
+  color: #000000 !important;
+}
+
+.theme-light #preferences-dropdown .text-white\/60,
+.theme-light #preferences-dropdown .text-white\/70 {
+  color: #333333 !important;
+}
+
+.theme-light #preferences-dropdown .bg-white\/5 {
+  background-color: rgba(243, 232, 255, 0.4) !important;
+  border-color: rgba(124, 58, 237, 0.15) !important;
+  color: #000000 !important;
+}
+
+.theme-light #preferences-dropdown .bg-white\/5 * {
+  color: #000000 !important;
+}
+
+.theme-light #preferences-dropdown .bg-purple-900\/70 {
+  background-color: #7c3aed !important;
+  color: #ffffff !important;
+  border-color: #6d28d9 !important;
+}
+
+.theme-light #preferences-dropdown .bg-purple-900\/70 span,
+.theme-light #preferences-dropdown .bg-purple-900\/70 .text-white {
+  color: #ffffff !important;
+}
+
+.theme-light #btn-workspace-header {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.theme-light #btn-workspace-header:hover {
+  background-color: #6d28d9 !important;
+}
+
+/* 7. Modal & Dialogue Overrides in Light Mode */
+.theme-light .fixed.inset-0.bg-black\/70,
+.theme-light .fixed.inset-0.bg-black\/80,
+.theme-light .fixed.inset-0.bg-black\/85 {
+  background-color: rgba(15, 10, 25, 0.5) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.theme-light input,
+.theme-light select,
+.theme-light textarea {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: rgba(124, 58, 237, 0.25) !important;
+}
+
+.theme-light input::placeholder,
+.theme-light textarea::placeholder {
+  color: rgba(40, 40, 40, 0.5) !important;
+}

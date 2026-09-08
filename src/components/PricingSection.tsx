@@ -4,11 +4,13 @@ import { Check, Zap, Sparkles, Building, Percent, ShoppingBag, HelpCircle, Coins
 interface PricingSectionProps {
   currency: "TND" | "USD" | "EUR";
   language: "en" | "fr" | "ar";
+  theme?: "dark" | "light";
   onNavigate: (section: string) => void;
   onEnterAtelier?: () => void;
 }
 
-export default function PricingSection({ currency, language, onNavigate, onEnterAtelier }: PricingSectionProps) {
+export default function PricingSection({ currency, language, theme = "dark", onNavigate, onEnterAtelier }: PricingSectionProps) {
+  const isLight = theme === "light";
   const [activeCategory, setActiveCategory] = useState<"b2c_subs" | "payg" | "b2b" | "bundles">("b2c_subs");
   const [bundleType, setBundleType] = useState<"b2c" | "b2b">("b2c");
 
@@ -92,7 +94,7 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
         {
           id: "b2c_pro",
           name: "Pro",
-          price: 89.99,
+          price: 79.99,
           billing_cycle: "monthly",
           badge: "Best Value",
           description: "Maximum creative freedom for power users and creators.",
@@ -183,7 +185,7 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
         {
           id: "b2b_growth",
           name: "Growth",
-          price: 559.0,
+          price: 199.0,
           billing_cycle: "monthly",
           catalog_cap: "1,000 items",
           bundled_accounts: "1x Style+ B2C Account included",
@@ -199,7 +201,7 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
         {
           id: "b2b_partner",
           name: "Partner",
-          price: 1499.0,
+          price: 999.0,
           billing_cycle: "monthly",
           catalog_cap: "Uncapped",
           bundled_accounts: "2x Pro B2C Accounts included",
@@ -238,33 +240,33 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
         {
           id: "bundle_b2c_pro_annual",
           name: "Pro Annual Pass",
-          original_monthly_price: 89.99,
-          effective_monthly_price: 71.99,
-          annual_billing_total: 863.88,
+          original_monthly_price: 79.99,
+          effective_monthly_price: 63.99,
+          annual_billing_total: 767.88,
           discount_percentage: 20.0,
-          savings_per_year: 216.0,
+          savings_per_year: 192.0,
           billing_cycle: "annually",
           description: "Save 20% with annual billing on Pro.",
           included_features: [
             "All Pro Tier features (150 Image Gens/mo, 4,000 Text calls/mo, 100 Saved Looks)",
-            "Effective monthly rate of 71.99 DT (Save 216 DT/year)",
+            "Effective monthly rate of 63.99 DT (Save 192 DT/year)",
             "5x Monthly Community Contest publish allowance",
             "VIP fast-track generation speed & beta features",
-            "Single annual payment of 863.88 DT"
+            "Single annual payment of 767.88 DT"
           ]
         },
         {
           id: "bundle_b2c_creator_combo",
           name: "Pro Creator Combo (Quarterly)",
-          original_quarterly_price: 269.97,
-          discounted_quarterly_price: 229.0,
-          effective_monthly_price: 76.33,
+          original_quarterly_price: 239.97,
+          discounted_quarterly_price: 199.0,
+          effective_monthly_price: 66.33,
           billing_cycle: "quarterly",
           description: "Quarterly bundle providing Pro perks plus extra generation buffer.",
           included_features: [
             "Full Pro Tier monthly privileges",
             "25 Bonus PAYG Image Credits per quarter (never expire)",
-            "Effective monthly rate of 76.33 DT (Save 40.97 DT per quarter)",
+            "Effective monthly rate of 66.33 DT (Save 40.97 DT per quarter)",
             "Exclusive Creator Profile Badge in Community feed"
           ]
         }
@@ -289,34 +291,34 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
         {
           id: "bundle_b2b_growth_annual",
           name: "Growth Brand Annual Pass",
-          original_monthly_price: 559.0,
-          effective_monthly_price: 449.0,
-          annual_billing_total: 5388.0,
-          savings_per_year: 1320.0,
+          original_monthly_price: 199.0,
+          effective_monthly_price: 159.0,
+          annual_billing_total: 1908.0,
+          savings_per_year: 480.0,
           billing_cycle: "annually",
-          description: "Save over 1,300 DT per year on Growth tier.",
+          description: "Save over 480 DT per year on Growth tier.",
           included_features: [
             "All Growth B2B Tier features (1,000 item catalog cap + 1x Style+ account bundled)",
-            "Effective monthly rate of 449.00 DT (Save 1,320 DT/year)",
+            "Effective monthly rate of 159.00 DT (Save 480 DT/year)",
             "Free quarterly catalog optimization consultation",
-            "Billed annually at 5,388.00 DT"
+            "Billed annually at 1,908.00 DT"
           ]
         },
         {
           id: "bundle_b2b_partner_annual",
           name: "Partner Enterprise Annual Pass",
-          original_monthly_price: 1499.0,
-          effective_monthly_price: 1199.0,
-          annual_billing_total: 14388.0,
-          savings_per_year: 3600.0,
+          original_monthly_price: 999.0,
+          effective_monthly_price: 799.0,
+          annual_billing_total: 9588.0,
+          savings_per_year: 2400.0,
           billing_cycle: "annually",
           description: "Enterprise annual package with maximum pricing efficiency.",
           included_features: [
             "All Partner B2B Tier features (Uncapped catalog + 2x Pro accounts bundled)",
-            "Effective monthly rate of 1,199.00 DT (Save 3,600 DT/year)",
+            "Effective monthly rate of 799.00 DT (Save 2,400 DT/year)",
             "Custom SLA agreement & dedicated technical engineer",
             "Quarterly fashion AI trend forecast report",
-            "Billed annually at 14,388.00 DT"
+            "Billed annually at 9,588.00 DT"
           ]
         }
       ]
@@ -385,13 +387,15 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
   return (
     <div className="space-y-12">
       {/* Category Tab Selector with Gold and Purple design */}
-      <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto p-1.5 rounded-2xl bg-purple-950/30 border border-purple-900/40" id="pricing-category-tabs">
+      <div className={`flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto p-1.5 rounded-2xl border ${
+        isLight ? "bg-black/[0.04] border-black/15" : "bg-purple-950/30 border-purple-900/40"
+      }`} id="pricing-category-tabs">
         <button
           onClick={() => setActiveCategory("b2c_subs")}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
             activeCategory === "b2c_subs"
-              ? "bg-amber-400 text-neutral-950 font-bold shadow-[0_0_15px_rgba(251,191,36,0.3)]"
-              : "text-purple-200 hover:text-white hover:bg-purple-900/30"
+              ? (isLight ? "bg-black text-white font-bold shadow-md" : "bg-amber-400 text-neutral-950 font-bold shadow-[0_0_15px_rgba(251,191,36,0.3)]")
+              : (isLight ? "text-neutral-700 hover:text-black hover:bg-black/5" : "text-purple-200 hover:text-white hover:bg-purple-900/30")
           }`}
         >
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
@@ -402,8 +406,8 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
           onClick={() => setActiveCategory("payg")}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
             activeCategory === "payg"
-              ? "bg-amber-400 text-neutral-950 font-bold shadow-[0_0_15px_rgba(251,191,36,0.3)]"
-              : "text-purple-200 hover:text-white hover:bg-purple-900/30"
+              ? (isLight ? "bg-black text-white font-bold shadow-md" : "bg-amber-400 text-neutral-950 font-bold shadow-[0_0_15px_rgba(251,191,36,0.3)]")
+              : (isLight ? "text-neutral-700 hover:text-black hover:bg-black/5" : "text-purple-200 hover:text-white hover:bg-purple-900/30")
           }`}
         >
           <Coins className="w-3.5 h-3.5 shrink-0" />
@@ -414,8 +418,8 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
           onClick={() => setActiveCategory("b2b")}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
             activeCategory === "b2b"
-              ? "bg-amber-400 text-neutral-950 font-bold shadow-[0_0_15px_rgba(251,191,36,0.3)]"
-              : "text-purple-200 hover:text-white hover:bg-purple-900/30"
+              ? (isLight ? "bg-black text-white font-bold shadow-md" : "bg-amber-400 text-neutral-950 font-bold shadow-[0_0_15px_rgba(251,191,36,0.3)]")
+              : (isLight ? "text-neutral-700 hover:text-black hover:bg-black/5" : "text-purple-200 hover:text-white hover:bg-purple-900/30")
           }`}
         >
           <Building className="w-3.5 h-3.5 shrink-0" />
@@ -426,8 +430,8 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
           onClick={() => setActiveCategory("bundles")}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
             activeCategory === "bundles"
-              ? "bg-amber-400 text-neutral-950 font-bold shadow-[0_0_15px_rgba(251,191,36,0.3)]"
-              : "text-purple-200 hover:text-white hover:bg-purple-900/30"
+              ? (isLight ? "bg-black text-white font-bold shadow-md" : "bg-amber-400 text-neutral-950 font-bold shadow-[0_0_15px_rgba(251,191,36,0.3)]")
+              : (isLight ? "text-neutral-700 hover:text-black hover:bg-black/5" : "text-purple-200 hover:text-white hover:bg-purple-900/30")
           }`}
         >
           <Percent className="w-3.5 h-3.5 shrink-0" />
@@ -446,13 +450,15 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                 style={{ overflow: "visible" }}
                 className={`glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 relative transition-all duration-300 ${
                   isPopular 
-                    ? "border-2 border-amber-400 bg-purple-950/20 shadow-[0_0_30px_rgba(245,158,11,0.15)] lg:scale-105" 
-                    : "border border-purple-900/40 bg-purple-950/10"
+                    ? (isLight ? "border-2 border-black bg-white shadow-lg lg:scale-105" : "border-2 border-amber-400 bg-purple-950/20 shadow-[0_0_30px_rgba(245,158,11,0.15)] lg:scale-105")
+                    : (isLight ? "border border-black/10 bg-white/70" : "border border-purple-900/40 bg-purple-950/10")
                 }`}
               >
                 {sub.badge && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="bg-amber-400 text-neutral-950 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-mono">
+                    <span className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-mono ${
+                      isLight ? "bg-black text-white" : "bg-amber-400 text-neutral-950"
+                    }`}>
                       {sub.badge}
                     </span>
                   </div>
@@ -481,7 +487,7 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                   <ul className="space-y-3 pt-2 text-purple-100/80 text-xs font-light break-words min-w-0">
                     {sub.included_features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-2 leading-relaxed break-words min-w-0">
-                        <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 select-none text-amber-400" />
+                        <Check className={`w-3.5 h-3.5 mt-0.5 shrink-0 select-none ${isLight ? "text-black" : "text-amber-400"}`} />
                         <span className="break-words min-w-0">{feature}</span>
                       </li>
                     ))}
@@ -492,8 +498,8 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                   onClick={() => onEnterAtelier ? onEnterAtelier() : onNavigate("workspace")}
                   className={`w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold transition-all duration-300 cursor-pointer ${
                     isPopular
-                      ? "bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-[0_0_15px_rgba(251,191,36,0.2)]"
-                      : "bg-purple-950/40 hover:bg-purple-900/50 text-white border border-purple-800/40 hover:border-amber-400/40"
+                      ? (isLight ? "bg-black hover:bg-neutral-800 text-white shadow-md" : "bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-[0_0_15px_rgba(251,191,36,0.2)]")
+                      : (isLight ? "bg-black/5 hover:bg-black/10 text-neutral-900 border border-black/15" : "bg-purple-950/40 hover:bg-purple-900/50 text-white border border-purple-800/40 hover:border-amber-400/40")
                   }`}
                 >
                   {currLang.selectBtn}
@@ -510,13 +516,17 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
           {pricingData.b2c.pay_as_you_go_packs.map((pack) => (
             <div
               key={pack.id}
-              className="glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 border border-purple-900/40 bg-purple-950/15"
+              className={`glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 border ${
+                isLight ? "border-black/10 bg-white/70" : "border border-purple-900/40 bg-purple-950/15"
+              }`}
             >
               <div className="space-y-4 min-w-0">
                 <div className="flex justify-between items-start">
                   <div className="min-w-0">
                     <h3 className="text-xl font-display font-bold text-white tracking-wide uppercase break-words min-w-0">{pack.name}</h3>
-                    <span className="text-[10px] font-mono font-bold text-amber-400 uppercase bg-amber-950/40 px-2 py-0.5 rounded border border-amber-500/30 mt-1 inline-block break-words min-w-0">
+                    <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded border mt-1 inline-block break-words min-w-0 ${
+                      isLight ? "text-neutral-900 bg-black/5 border-black/15" : "text-amber-400 bg-amber-950/40 border-amber-500/30"
+                    }`}>
                       {pack.image_credits} Image Credits
                     </span>
                   </div>
@@ -540,7 +550,7 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                 <ul className="space-y-3 pt-2 text-purple-100/80 text-xs font-light break-words min-w-0">
                   {pack.included_features.map((feature, idx) => (
                     <li key={idx} className="flex items-start gap-2 leading-relaxed break-words min-w-0">
-                      <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 select-none text-amber-400" />
+                      <Check className={`w-3.5 h-3.5 mt-0.5 shrink-0 select-none ${isLight ? "text-black" : "text-amber-400"}`} />
                       <span className="break-words min-w-0">{feature}</span>
                     </li>
                   ))}
@@ -549,7 +559,11 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
 
               <button
                 onClick={() => onEnterAtelier ? onEnterAtelier() : onNavigate("workspace")}
-                className="w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold bg-purple-950/40 hover:bg-purple-900/50 text-white border border-purple-800/40 hover:border-amber-400/40 transition-all duration-300 cursor-pointer"
+                className={`w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold transition-all duration-300 cursor-pointer ${
+                  isLight 
+                    ? "bg-black text-white hover:bg-neutral-800 shadow-sm" 
+                    : "bg-purple-950/40 hover:bg-purple-900/50 text-white border border-purple-800/40 hover:border-amber-400/40"
+                }`}
               >
                 Buy {pack.name}
               </button>
@@ -569,13 +583,15 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                 style={{ overflow: "visible" }}
                 className={`glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 relative transition-all duration-300 ${
                   isPartner 
-                    ? "border-2 border-amber-400 bg-purple-950/20 shadow-[0_0_35px_rgba(245,158,11,0.15)] lg:scale-105" 
-                    : "border border-purple-900/40 bg-purple-950/15"
+                    ? (isLight ? "border-2 border-black bg-white shadow-lg lg:scale-105" : "border-2 border-amber-400 bg-purple-950/20 shadow-[0_0_35px_rgba(245,158,11,0.15)] lg:scale-105")
+                    : (isLight ? "border border-black/10 bg-white/70" : "border border-purple-900/40 bg-purple-950/15")
                 }`}
               >
                 {isPartner && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="bg-amber-400 text-neutral-950 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-mono">
+                    <span className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-mono ${
+                      isLight ? "bg-black text-white" : "bg-amber-400 text-neutral-950"
+                    }`}>
                       Recommended Partner
                     </span>
                   </div>
@@ -585,11 +601,15 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                   <div className="min-w-0">
                     <h3 className="text-xl font-display font-bold text-white tracking-wide uppercase break-words min-w-0">{tier.name}</h3>
                     <div className="flex flex-wrap gap-1.5 mt-1 min-w-0">
-                      <span className="text-[9px] font-mono bg-purple-900/60 text-purple-200 border border-purple-700/30 px-2 py-0.5 rounded break-words min-w-0">
+                      <span className={`text-[9px] font-mono px-2 py-0.5 rounded break-words min-w-0 border ${
+                        isLight ? "bg-black/5 text-neutral-800 border-black/15" : "bg-purple-900/60 text-purple-200 border-purple-700/30"
+                      }`}>
                         Limit: {tier.catalog_cap}
                       </span>
                       {tier.bundled_accounts !== "None" && (
-                        <span className="text-[9px] font-mono bg-amber-950/50 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded break-words min-w-0">
+                        <span className={`text-[9px] font-mono px-2 py-0.5 rounded break-words min-w-0 border ${
+                          isLight ? "bg-black/5 text-neutral-800 border-black/15" : "bg-amber-950/50 text-amber-300 border-amber-500/30"
+                        }`}>
                           Bundled: {tier.bundled_accounts}
                         </span>
                       )}
@@ -626,8 +646,8 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                   onClick={() => onNavigate("brandPortal")}
                   className={`w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold transition-all duration-300 cursor-pointer ${
                     isPartner
-                      ? "bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-[0_0_15px_rgba(251,191,36,0.2)]"
-                      : "bg-purple-950/40 hover:bg-purple-900/50 text-white border border-purple-800/40 hover:border-amber-400/40"
+                      ? (isLight ? "bg-black hover:bg-neutral-800 text-white shadow-md" : "bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-[0_0_15px_rgba(251,191,36,0.2)]")
+                      : (isLight ? "bg-black/5 hover:bg-black/10 text-neutral-900 border border-black/15" : "bg-purple-950/40 hover:bg-purple-900/50 text-white border border-purple-800/40 hover:border-amber-400/40")
                   }`}
                 >
                   {tier.name === "Partner" ? currLang.contactBtn : currLang.selectBtn}
@@ -647,8 +667,8 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
               onClick={() => setBundleType("b2c")}
               className={`px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all ${
                 bundleType === "b2c"
-                  ? "bg-purple-900/80 text-amber-300 border border-amber-500/30"
-                  : "bg-purple-950/20 text-purple-300 hover:text-white"
+                  ? (isLight ? "bg-black text-white border border-black shadow-sm" : "bg-purple-900/80 text-amber-300 border border-amber-500/30")
+                  : (isLight ? "bg-black/5 text-neutral-700 hover:text-black hover:bg-black/10" : "bg-purple-950/20 text-purple-300 hover:text-white")
               }`}
             >
               {currLang.b2cBundles}
@@ -657,8 +677,8 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
               onClick={() => setBundleType("b2b")}
               className={`px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all ${
                 bundleType === "b2b"
-                  ? "bg-purple-900/80 text-amber-300 border border-amber-500/30"
-                  : "bg-purple-950/20 text-purple-300 hover:text-white"
+                  ? (isLight ? "bg-black text-white border border-black shadow-sm" : "bg-purple-900/80 text-amber-300 border border-amber-500/30")
+                  : (isLight ? "bg-black/5 text-neutral-700 hover:text-black hover:bg-black/10" : "bg-purple-950/20 text-purple-300 hover:text-white")
               }`}
             >
               {currLang.b2bBundles}
@@ -674,10 +694,16 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                   <div
                     key={bundle.id}
                     style={{ overflow: "visible" }}
-                    className="glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 border border-amber-500/30 bg-purple-950/10 shadow-[0_0_20px_rgba(245,158,11,0.05)] relative"
+                    className={`glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 relative transition-all duration-300 ${
+                      isLight 
+                        ? "border border-black/10 bg-white/80 shadow-md" 
+                        : "border border-amber-500/30 bg-purple-950/10 shadow-[0_0_20px_rgba(245,158,11,0.05)]"
+                    }`}
                   >
                     <div className="absolute -top-3 right-3">
-                      <span className="bg-amber-400 text-neutral-950 text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full border border-amber-500/20">
+                      <span className={`text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${
+                        isLight ? "bg-black text-white border-black/20" : "bg-amber-400 text-neutral-950 border border-amber-500/20"
+                      }`}>
                         {discountText}
                       </span>
                     </div>
@@ -712,7 +738,7 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                       <ul className="space-y-3 pt-2 text-purple-100/80 text-xs font-light break-words min-w-0">
                         {bundle.included_features.map((feature, idx) => (
                           <li key={idx} className="flex items-start gap-2 leading-relaxed break-words min-w-0">
-                            <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 select-none text-amber-400" />
+                            <Check className={`w-3.5 h-3.5 mt-0.5 shrink-0 select-none ${isLight ? "text-black" : "text-amber-400"}`} />
                             <span className="break-words min-w-0">{feature}</span>
                           </li>
                         ))}
@@ -721,7 +747,11 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
 
                     <button
                       onClick={() => onEnterAtelier ? onEnterAtelier() : onNavigate("workspace")}
-                      className="w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-md transition-all duration-300 cursor-pointer"
+                      className={`w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold shadow-md transition-all duration-300 cursor-pointer ${
+                        isLight 
+                          ? "bg-black hover:bg-neutral-800 text-white" 
+                          : "bg-amber-400 hover:bg-amber-300 text-neutral-950"
+                      }`}
                     >
                       Subscribe to Annual Pass
                     </button>
@@ -735,10 +765,16 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                   <div
                     key={bundle.id}
                     style={{ overflow: "visible" }}
-                    className="glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 border border-amber-500/30 bg-purple-950/10 shadow-[0_0_20px_rgba(245,158,11,0.05)] relative"
+                    className={`glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 relative transition-all duration-300 ${
+                      isLight 
+                        ? "border border-black/10 bg-white/80 shadow-md" 
+                        : "border border-amber-500/30 bg-purple-950/10 shadow-[0_0_20px_rgba(245,158,11,0.05)]"
+                    }`}
                   >
                     <div className="absolute -top-3 right-3">
-                      <span className="bg-amber-400 text-neutral-950 text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full border border-amber-500/20">
+                      <span className={`text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${
+                        isLight ? "bg-black text-white border-black/20" : "bg-amber-400 text-neutral-950 border border-amber-500/20"
+                      }`}>
                         SAVE {formatPrice(bundle.savings_per_year)} {getCurrencySymbol()}/YR
                       </span>
                     </div>
@@ -768,7 +804,7 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
                       <ul className="space-y-3 pt-2 text-purple-100/80 text-xs font-light break-words min-w-0">
                         {bundle.included_features.map((feature, idx) => (
                           <li key={idx} className="flex items-start gap-2 leading-relaxed break-words min-w-0">
-                            <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 select-none text-amber-400" />
+                            <Check className={`w-3.5 h-3.5 mt-0.5 shrink-0 select-none ${isLight ? "text-black" : "text-amber-400"}`} />
                             <span className="break-words min-w-0">{feature}</span>
                           </li>
                         ))}
@@ -777,7 +813,11 @@ export default function PricingSection({ currency, language, onNavigate, onEnter
 
                     <button
                       onClick={() => onNavigate("brandPortal")}
-                      className="w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-md transition-all duration-300 cursor-pointer"
+                      className={`w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold shadow-md transition-all duration-300 cursor-pointer ${
+                        isLight 
+                          ? "bg-black hover:bg-neutral-800 text-white" 
+                          : "bg-amber-400 hover:bg-amber-300 text-neutral-950"
+                      }`}
                     >
                       {bundle.name.includes("Partner") ? currLang.contactBtn : "Select Annual Plan"}
                     </button>

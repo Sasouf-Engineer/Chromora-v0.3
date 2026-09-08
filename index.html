@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="theme-dark">
   <head>
     <script>
       (function() {
@@ -15,6 +15,12 @@
             configurable: true,
             enumerable: true
           });
+          // Set dark mode as default when opening the page
+          document.documentElement.classList.add("theme-dark");
+          document.documentElement.classList.remove("theme-light");
+          if (typeof localStorage !== "undefined") {
+            localStorage.removeItem("chromora_theme");
+          }
         } catch (e) {
           console.error("Failed to define fetch property:", e);
         }
@@ -25,9 +31,12 @@
     <link rel="shortcut icon" type="image/png" href="/Logo.png" />
     <link rel="apple-touch-icon" href="/Logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chromora Home Page</title>
+    <meta name="description" content="Luxury AI fashion atelier merging haute couture with generative styling, virtual try-ons, and real catalogue shopping." />
+    <meta property="og:title" content="Remix Chromora" />
+    <meta property="og:description" content="Luxury AI fashion atelier merging haute couture with generative styling, virtual try-ons, and real catalogue shopping." />
+    <title>Remix Chromora</title>
   </head>
-  <body>
+  <body class="theme-dark">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
