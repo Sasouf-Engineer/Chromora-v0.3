@@ -38,12 +38,12 @@ export default function App() {
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
-  // Browser tab title synchronizer (Default: chromora - home, Brand Ambassadors: chromora - brand ambasadors)
+  // Browser tab title synchronizer (Default: Chromora - Home, Brand Ambassadors: Chromora - Brand Ambassadors)
   useEffect(() => {
     if (activeTab === "ambassadors") {
-      document.title = "chromora - brand ambasadors";
+      document.title = "Chromora - Brand Ambassadors";
     } else {
-      document.title = "chromora - home";
+      document.title = "Chromora - Home";
     }
   }, [activeTab]);
 
@@ -215,11 +215,11 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (section === "ambassadors" || section === "be-brand-ambassador" || section === "brand-ambassadors") {
       setActiveTab("ambassadors");
-      document.title = "chromora - brand ambasadors";
+      document.title = "Chromora - Brand Ambassadors";
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (section === "landing") {
       setActiveTab("landing");
-      document.title = "chromora - home";
+      document.title = "Chromora - Home";
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       setActiveTab("landing");
@@ -705,7 +705,7 @@ export default function App() {
           <section 
             id="be-brand-ambassador" 
             onClick={() => {
-              document.title = "chromora - brand ambasadors";
+              document.title = "Chromora - Brand Ambassadors";
             }}
             className="py-20 px-6 max-w-7xl mx-auto relative overflow-hidden"
           >
@@ -797,7 +797,7 @@ export default function App() {
                 <button
                   onClick={() => {
                     handleNavigate("ambassadors");
-                    document.title = "chromora - brand ambasadors";
+                    document.title = "Chromora - Brand Ambassadors";
                   }}
                   className={`px-8 py-4 ${
                     theme === "light"
