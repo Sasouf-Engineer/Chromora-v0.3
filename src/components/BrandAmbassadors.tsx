@@ -284,9 +284,9 @@ export default function BrandAmbassadors({
 
       <motion.div 
         className="max-w-7xl mx-auto relative z-10 space-y-20"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
       >
         
         {/* Navigation & Header */}

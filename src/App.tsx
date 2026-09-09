@@ -11,7 +11,6 @@ import PricingSection from "./components/PricingSection";
 import FloatingToolsCards from "./components/FloatingToolsCards";
 import LegalTermsModal from "./components/LegalTermsModal";
 import FashionLoadingScreen from "./components/FashionLoadingScreen";
-import AmbassadorTransitionOverlay from "./components/AmbassadorTransitionOverlay";
 import { UserProfile, StyledLook, CommunityLook } from "./types";
 
 export default function App() {
@@ -25,7 +24,6 @@ export default function App() {
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [isAmbassadorTransitioning, setIsAmbassadorTransitioning] = useState(false);
 
   // Scroll to top button visibility controller
   useEffect(() => {
@@ -216,7 +214,9 @@ export default function App() {
       setActiveTab("community");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (section === "ambassadors" || section === "be-brand-ambassador" || section === "brand-ambassadors") {
-      setIsAmbassadorTransitioning(true);
+      setActiveTab("ambassadors");
+      document.title = "Chromora - Brand Ambassadors";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (section === "landing") {
       setActiveTab("landing");
       document.title = "Chromora - Home";
@@ -333,21 +333,6 @@ export default function App() {
           theme={theme}
         />
       )}
-
-      {/* Special Haute Couture Animation Transition when exploring Brand Ambassadors System */}
-      <AmbassadorTransitionOverlay
-        isActive={isAmbassadorTransitioning}
-        onMidpoint={() => {
-          setActiveTab("ambassadors");
-          document.title = "Chromora - Brand Ambassadors";
-          window.scrollTo({ top: 0, behavior: "instant" });
-        }}
-        onComplete={() => {
-          setIsAmbassadorTransitioning(false);
-        }}
-        theme={theme}
-        language={language}
-      />
 
       {/* Immersive Film Grain Overlay */}
       <div className="grain-overlay" />
@@ -807,26 +792,29 @@ export default function App() {
               {/* DISCOVER BUTTON (CTA TO SYSTEM PAGE) */}
               <div className="text-center pt-2">
                 <button
-                  onClick={() => {
-                    setIsAmbassadorTransitioning(true);
-                  }}
-                  disabled={isAmbassadorTransitioning}
-                  className={`px-8 py-4 ${
+                  onClick={() => handleNavigate("ambassadors")}
+                  className={`relative overflow-hidden group px-8 py-4 ${
                     theme === "light"
-                      ? "bg-black hover:bg-neutral-800 text-white shadow-lg"
-                      : "bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-[0_0_30px_rgba(251,191,36,0.3)]"
-                  } font-bold text-xs sm:text-sm tracking-widest uppercase rounded-full transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer inline-flex items-center gap-3 font-display relative overflow-hidden group`}
+                      ? "bg-black hover:bg-neutral-800 text-white shadow-md hover:shadow-xl"
+                      : "bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-[0_4px_20px_rgba(251,191,36,0.25)] hover:shadow-[0_6px_25px_rgba(251,191,36,0.4)]"
+                  } font-bold text-xs sm:text-sm tracking-widest uppercase rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 cursor-pointer inline-flex items-center gap-3 font-display`}
                   id="btn-discover-ambassadors-system"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-500 group-hover:rotate-12 transition-transform duration-300 shrink-0" />
-                  <span>
+                  {/* Subtle soft shimmer light beam passing across on hover */}
+                  <span 
+                    aria-hidden="true" 
+                    className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" 
+                  />
+
+                  <Sparkles className="w-4 h-4 text-amber-500 group-hover:rotate-12 transition-transform duration-300 shrink-0 relative z-10" />
+                  <span className="relative z-10">
                     {language === "ar"
                       ? "استكشاف نظام سفراء الدار"
                       : language === "fr"
                       ? "Découvrir le Système d'Ambassadeurs"
                       : "Discover the Brand Ambassadors System"}
                   </span>
-                  <ChevronRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isRtl ? "rotate-180 group-hover:-translate-x-1" : ""}`} />
+                  <ChevronRight className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5 ${isRtl ? "rotate-180 group-hover:-translate-x-1.5" : ""} relative z-10`} />
                 </button>
               </div>
             </div>
