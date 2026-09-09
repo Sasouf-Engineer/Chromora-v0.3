@@ -38,6 +38,15 @@ export default function App() {
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
+  // Browser tab title synchronizer (Default: chromora - home, Brand Ambassadors: chromora - brand ambasadors)
+  useEffect(() => {
+    if (activeTab === "ambassadors") {
+      document.title = "chromora - brand ambasadors";
+    } else {
+      document.title = "chromora - home";
+    }
+  }, [activeTab]);
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -204,11 +213,13 @@ export default function App() {
     } else if (section === "community") {
       setActiveTab("community");
       window.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (section === "ambassadors") {
+    } else if (section === "ambassadors" || section === "be-brand-ambassador" || section === "brand-ambassadors") {
       setActiveTab("ambassadors");
+      document.title = "chromora - brand ambasadors";
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (section === "landing") {
       setActiveTab("landing");
+      document.title = "chromora - home";
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       setActiveTab("landing");
@@ -691,7 +702,13 @@ export default function App() {
           <div className="seam-divider" />
 
           {/* RELOCATED BRAND AMBASSADORS SECTION (DIRECTLY BELOW PRICING) */}
-          <section id="be-brand-ambassador" className="py-20 px-6 max-w-7xl mx-auto relative overflow-hidden">
+          <section 
+            id="be-brand-ambassador" 
+            onClick={() => {
+              document.title = "chromora - brand ambasadors";
+            }}
+            className="py-20 px-6 max-w-7xl mx-auto relative overflow-hidden"
+          >
             <span className="section-watermark" aria-hidden="true">AMBASSADORS</span>
             <div className="relative z-10 space-y-12">
               <div className="text-center max-w-3xl mx-auto space-y-4">
@@ -778,7 +795,10 @@ export default function App() {
               {/* DISCOVER BUTTON (CTA TO SYSTEM PAGE) */}
               <div className="text-center pt-2">
                 <button
-                  onClick={() => handleNavigate("ambassadors")}
+                  onClick={() => {
+                    handleNavigate("ambassadors");
+                    document.title = "chromora - brand ambasadors";
+                  }}
                   className={`px-8 py-4 ${
                     theme === "light"
                       ? "bg-black hover:bg-neutral-800 text-white shadow-lg"
