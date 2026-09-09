@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { motion } from "motion/react";
 import {
   Award,
   Users,
@@ -281,7 +282,12 @@ export default function BrandAmbassadors({
         </>
       )}
 
-      <div className="max-w-7xl mx-auto relative z-10 space-y-20">
+      <motion.div 
+        className="max-w-7xl mx-auto relative z-10 space-y-20"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      >
         
         {/* Navigation & Header */}
         <div>
@@ -644,7 +650,7 @@ export default function BrandAmbassadors({
           </div>
         </div>
 
-      </div>
+      </motion.div>
 
       {/* ---------------- INTERACTIVE APPLICATION MODAL ---------------- */}
       {applyModalOpen && (

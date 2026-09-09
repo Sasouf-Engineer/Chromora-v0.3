@@ -11,6 +11,7 @@ import PricingSection from "./components/PricingSection";
 import FloatingToolsCards from "./components/FloatingToolsCards";
 import LegalTermsModal from "./components/LegalTermsModal";
 import FashionLoadingScreen from "./components/FashionLoadingScreen";
+import AmbassadorTransitionOverlay from "./components/AmbassadorTransitionOverlay";
 import { UserProfile, StyledLook, CommunityLook } from "./types";
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isAmbassadorTransitioning, setIsAmbassadorTransitioning] = useState(false);
 
   // Scroll to top button visibility controller
   useEffect(() => {
@@ -214,9 +216,7 @@ export default function App() {
       setActiveTab("community");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (section === "ambassadors" || section === "be-brand-ambassador" || section === "brand-ambassadors") {
-      setActiveTab("ambassadors");
-      document.title = "Chromora - Brand Ambassadors";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      setIsAmbassadorTransitioning(true);
     } else if (section === "landing") {
       setActiveTab("landing");
       document.title = "Chromora - Home";
@@ -333,6 +333,21 @@ export default function App() {
           theme={theme}
         />
       )}
+
+      {/* Special Haute Couture Animation Transition when exploring Brand Ambassadors System */}
+      <AmbassadorTransitionOverlay
+        isActive={isAmbassadorTransitioning}
+        onMidpoint={() => {
+          setActiveTab("ambassadors");
+          document.title = "Chromora - Brand Ambassadors";
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }}
+        onComplete={() => {
+          setIsAmbassadorTransitioning(false);
+        }}
+        theme={theme}
+        language={language}
+      />
 
       {/* Immersive Film Grain Overlay */}
       <div className="grain-overlay" />
@@ -704,9 +719,6 @@ export default function App() {
           {/* RELOCATED BRAND AMBASSADORS SECTION (DIRECTLY BELOW PRICING) */}
           <section 
             id="be-brand-ambassador" 
-            onClick={() => {
-              document.title = "Chromora - Brand Ambassadors";
-            }}
             className="py-20 px-6 max-w-7xl mx-auto relative overflow-hidden"
           >
             <span className="section-watermark" aria-hidden="true">AMBASSADORS</span>
@@ -796,16 +808,17 @@ export default function App() {
               <div className="text-center pt-2">
                 <button
                   onClick={() => {
-                    handleNavigate("ambassadors");
-                    document.title = "Chromora - Brand Ambassadors";
+                    setIsAmbassadorTransitioning(true);
                   }}
+                  disabled={isAmbassadorTransitioning}
                   className={`px-8 py-4 ${
                     theme === "light"
                       ? "bg-black hover:bg-neutral-800 text-white shadow-lg"
                       : "bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-[0_0_30px_rgba(251,191,36,0.3)]"
-                  } font-bold text-xs sm:text-sm tracking-widest uppercase rounded-full transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer inline-flex items-center gap-3 font-display`}
+                  } font-bold text-xs sm:text-sm tracking-widest uppercase rounded-full transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer inline-flex items-center gap-3 font-display relative overflow-hidden group`}
                   id="btn-discover-ambassadors-system"
                 >
+                  <Sparkles className="w-4 h-4 text-amber-500 group-hover:rotate-12 transition-transform duration-300 shrink-0" />
                   <span>
                     {language === "ar"
                       ? "استكشاف نظام سفراء الدار"
@@ -813,7 +826,7 @@ export default function App() {
                       ? "Découvrir le Système d'Ambassadeurs"
                       : "Discover the Brand Ambassadors System"}
                   </span>
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isRtl ? "rotate-180 group-hover:-translate-x-1" : ""}`} />
                 </button>
               </div>
             </div>
